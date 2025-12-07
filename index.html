@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burn The Runway</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="startup-info">
+                <h2 class="startup-name">Robinhood</h2>
+                <div class="startup-logo-container">
+                    <img src="https://via.placeholder.com/300/00ff41/000000?text=Feather" alt="Startup Logo" class="startup-logo-img">
+                </div>
+                <button id="share-receipt-btn" class="share-btn">SHARE RECEIPT</button>
+            </div>
+
+            <div class="receipt-container">
+                <div class="receipt-header">RECEIPT</div>
+                <div class="receipt-items" id="receipt-items">
+                    <!-- Items inserted by JS -->
+                </div>
+                <div class="receipt-total" id="receipt-total">
+                    Total $0
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="runway-bar-container">
+                <div class="runway-header">
+                    <span>Runway remaining:</span>
+                    <span id="runway-remaining-text">$3,400,000,000</span>
+                </div>
+                <div class="runway-progress-bg">
+                    <div class="runway-progress-fill" id="runway-progress"></div>
+                </div>
+            </div>
+
+            <div class="catalogue" id="catalogue-grid">
+                <!-- Grid items inserted by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="game-over-modal hidden">
+        <div class="modal-background">
+            <div class="grid-floor"></div>
+        </div>
+        <div class="modal-content">
+            <h1 class="game-over-title">GAME OVER</h1>
+            
+            <div class="modal-actions">
+                <button id="brag-btn" class="modal-btn brag-btn">BRAG TO TWITTER</button>
+                <button id="restart-btn" class="modal-btn restart-btn">KILL ANOTHER STARTUP</button>
+            </div>
+
+            <div class="modal-summary-text">
+                <span id="modal-startup-name">ROBINHOOD</span> IS NOW BANKRUPT THANKS TO YOUR BRILLIANT PURCHASES OF:
+            </div>
+
+            <div id="modal-items-list" class="modal-items-list">
+                <!-- Items inserted by JS -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

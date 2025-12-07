@@ -1,0 +1,505 @@
+@font-face {
+    font-family: 'Berkeley Mono';
+    src: url('fonts/BerkeleyMono-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Berkeley Mono';
+    src: url('fonts/BerkeleyMono-Oblique.otf') format('opentype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+:root {
+    --bg-color: #6b4c9a; /* Light purple base */
+    --grid-line: rgba(255, 255, 255, 0.1);
+    --neon-green: #00ff41;
+    --neon-red: #ff003c;
+    --neon-blue: #1DA1F2; /* Twitter Blue */
+    --neon-orange: #ff9e00;
+    --text-white: #ffffff;
+    --card-bg: linear-gradient(135deg, #8a64eb 0%, #6b4c9a 100%);
+    --card-border: #9d7bf5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Berkeley Mono', monospace;
+    background-color: var(--bg-color);
+    /* Simple grid effect */
+    background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+    color: var(--text-white);
+    height: 100vh;
+    overflow: hidden; /* Main scroll handled in content areas if needed, but layout is fixed height generally */
+    display: flex;
+}
+
+/* Layout */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Sidebar (Left) */
+.sidebar {
+    width: 320px;
+    background: #000;
+    border-right: 2px solid var(--text-white);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.startup-info {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.startup-name {
+    color: var(--text-white);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.startup-logo-container {
+    background: #e0e0e0;
+    border: 4px solid #fff;
+    border-radius: 4px; /* Slight rounded corners or sharp? Retro usually sharp. */
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.startup-logo-placeholder {
+    font-size: 3rem;
+    color: #333;
+}
+
+.startup-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.share-btn {
+    background: transparent;
+    border: 2px solid var(--text-white);
+    color: var(--text-white);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 20px;
+    display: block;
+    width: 100%;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+    background: var(--text-white);
+    color: #000;
+}
+
+.receipt-container {
+    background: #222;
+    padding: 10px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.receipt-header {
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.receipt-items {
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.receipt-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.receipt-total {
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Main Content (Right) */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sticky Runway Bar */
+.runway-bar-container {
+    background: #000; /* Or distinct header color */
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--text-white);
+}
+
+.runway-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+.runway-progress-bg {
+    background: #333;
+    height: 40px;
+    width: 100%;
+    border: 2px solid #fff;
+    position: relative;
+}
+
+.runway-progress-fill {
+    background: var(--neon-green);
+    height: 100%;
+    width: 100%; /* Dynamic */
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Catalogue Grid */
+.catalogue {
+    padding: 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.item-card {
+    background: var(--card-bg);
+    border: 1px solid transparent; /* default */
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: relative;
+}
+
+.item-card:hover {
+    border-color: rgba(255,255,255,0.3);
+}
+
+.item-name {
+    padding: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.item-desc {
+    padding: 0 10px 10px 10px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    font-style: italic;
+}
+
+.item-image-container {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.05);
+    margin-bottom: 10px;
+}
+
+.item-image {
+    max-height: 80%;
+    max-width: 80%;
+    object-fit: contain;
+}
+
+.item-price {
+    text-align: center;
+    color: var(--neon-green);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.item-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    gap: 5px;
+}
+
+.btn-control {
+    background: #ff0000; /* Red for sell */
+    border: 1px solid #fff;
+    color: white;
+    width: 30px;
+    height: 30px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-control.buy {
+    background: var(--neon-green);
+    color: #000;
+}
+
+.btn-control:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.item-quantity {
+    background: #333;
+    color: #fff;
+    border: 1px solid #fff;
+    width: 50px;
+    height: 30px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1rem;
+    /* Remove input arrows */
+    -moz-appearance: textfield;
+}
+
+.item-quantity::-webkit-outer-spin-button,
+.item-quantity::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.btn-buy-max {
+    background: var(--neon-green);
+    color: #000;
+    border: 1px solid #fff;
+    padding: 0 10px;
+    height: 30px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+/* Modal Styles */
+.game-over-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.game-over-modal.hidden {
+    display: none;
+}
+
+.modal-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #2b1d5c 0%, #4a1c52 100%);
+    z-index: -1;
+}
+
+.grid-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-image: 
+        linear-gradient(rgba(255, 0, 150, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 150, 0.3) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg) scale(2);
+    transform-origin: bottom center;
+    opacity: 0.5;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-over-title {
+    font-size: 4rem;
+    color: var(--neon-orange);
+    text-shadow: 0 0 10px var(--neon-orange);
+    margin-bottom: 30px;
+    letter-spacing: 5px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    font-family: 'Berkeley Mono', monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: white;
+    border: 3px solid white;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.5);
+    transition: transform 0.1s;
+}
+
+.modal-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+}
+
+.brag-btn {
+    background-color: var(--neon-blue);
+}
+
+.restart-btn {
+    background-color: var(--neon-red);
+}
+
+.modal-summary-text {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 40px; /* Space for the alert icon */
+}
+
+/* Alert icon simulation */
+.modal-summary-text::before {
+    content: '!';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background-color: var(--neon-orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border: 2px solid white;
+}
+
+.modal-items-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    overflow-y: auto;
+    padding-bottom: 20px;
+    max-height: 40vh; /* Allow scrolling if list is long */
+}
+
+.modal-item-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1rem;
+}
+
+.modal-item-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        order: 2; /* Move receipt below on mobile if desired, or keep top */
+        max-height: 400px;
+    }
+
+    .main-content {
+        height: auto;
+        order: 1;
+        overflow: visible;
+    }
+
+    .runway-bar-container {
+        position: sticky;
+        top: 0;
+    }
+
+    .game-over-title {
+        font-size: 2.5rem;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+}
