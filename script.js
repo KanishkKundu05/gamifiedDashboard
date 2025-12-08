@@ -7,7 +7,7 @@ const items = [
     { id: 'claude_max', name: 'Claude Code MAX plan', price: 200, img: 'images/claude-max.png', desc: '' },
     { id: 'nyu', name: 'NYU Intern', price: 7000, img: 'images/UnivStudent.png', desc: 'burns opus credits' },
     { id: 'soham', name: '10X Engineer', price: 1000000, img: 'images/sohamParekh.png', desc: 'Soham Parekh' },
-    { id: 'pm', name: 'Product Manager', price: 12000, img: 'images/Product-manager.png' },
+    { id: 'pm', name: 'Product Manager', price: 12000, img: 'images/product-manager.png' },
     { id: 'zyns', name: 'Zyns', price: 15, img: 'images/zyns.png' },
 ];
 
