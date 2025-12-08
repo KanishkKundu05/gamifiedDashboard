@@ -184,6 +184,27 @@ body {
     font-size: 1.2rem;
 }
 
+#runway-remaining-text {
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+}
+
+#runway-remaining-text:hover {
+    border-bottom: 1px dashed rgba(255, 255, 255, 1);
+}
+
+.runway-edit-input {
+    background: #000;
+    color: var(--neon-green);
+    border: none;
+    border-bottom: 2px solid var(--neon-green);
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+    text-align: right;
+    width: 200px;
+}
+
 .runway-progress-bg {
     background: #333;
     height: 40px;

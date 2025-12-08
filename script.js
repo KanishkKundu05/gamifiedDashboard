@@ -1,44 +1,14 @@
 // Configuration
-const START_RUNWAY = 3400000000;
-let currentRunway = START_RUNWAY;
+let startRunway = 3400000000;
+let currentRunway = startRunway;
 
 // Item Data
 const items = [
     { id: 'claude_max', name: 'Claude Code MAX plan', price: 200, img: 'images/claude-max.png', desc: '' },
     { id: 'nyu', name: 'NYU Intern', price: 7000, img: 'images/UnivStudent.png', desc: 'burns opus credits' },
     { id: 'soham', name: '10X Engineer', price: 1000000, img: 'images/sohamParekh.png', desc: 'Soham Parekh' },
-    { id: 'lacroix', name: 'La Croix Pack', price: 4, img: 'https://via.placeholder.com/150?text=La+Croix' },
+    { id: 'pm', name: 'Product Manager', price: 12000, img: 'images/Product-manager.png' },
     { id: 'zyns', name: 'Zyns', price: 15, img: 'images/zyns.png' },
-    { id: 'book', name: 'Zero to One', price: 15, img: 'https://via.placeholder.com/150?text=Zero+to+One' },
-    { id: 'hoodie', name: 'Branded Hoodie', price: 30, img: 'https://via.placeholder.com/150?text=Hoodie' },
-    { id: 'amc', name: 'AMC Stock', price: 32, img: 'https://via.placeholder.com/150?text=AMC' },
-    { id: 'allbirds', name: 'Allbirds', price: 95, img: 'https://via.placeholder.com/150?text=Allbirds' },
-    { id: 'vest', name: 'Patagonia Vest', price: 150, img: 'https://via.placeholder.com/150?text=Vest' },
-    { id: 'airpods', name: 'Airpods', price: 200, img: 'https://via.placeholder.com/150?text=Airpods' },
-    { id: 'erewhon', name: 'Erewhon Run', price: 210, img: 'https://via.placeholder.com/150?text=Erewhon' },
-    { id: 'oura', name: 'Oura Ring', price: 400, img: 'https://via.placeholder.com/150?text=Oura' },
-    { id: 'pebble', name: '18 Holes at Pebble', price: 550, img: 'https://via.placeholder.com/150?text=Golf' },
-    { id: 'macbook', name: 'Macbook Pro', price: 1300, img: 'https://via.placeholder.com/150?text=Macbook' },
-    { id: 'battery', name: 'Membership at The Battery', price: 2700, img: 'https://via.placeholder.com/150?text=Battery' },
-    { id: 'mattress', name: 'Eight Sleep Mattress', price: 3000, img: 'https://via.placeholder.com/150?text=Mattress' },
-    { id: 'wine', name: 'Screaming Eagle Wine', price: 4000, img: 'https://via.placeholder.com/150?text=Wine' },
-    { id: 'hottub', name: 'Hot Tub', price: 6000, img: 'https://via.placeholder.com/150?text=Hot+Tub' },
-    { id: 'efoil', name: 'Efoil Electric Surfboard', price: 12100, img: 'https://via.placeholder.com/150?text=Efoil' },
-    { id: 'jetski', name: 'Jet Ski', price: 12500, img: 'https://via.placeholder.com/150?text=Jet+Ski' },
-    { id: 'atv', name: 'ATV', price: 15000, img: 'https://via.placeholder.com/150?text=ATV' },
-    { id: 'retreat', name: '10-day Silent Retreat', price: 20000, img: 'https://via.placeholder.com/150?text=Retreat' },
-    { id: 'tickets', name: 'Warriors Season Tickets', price: 53000, img: 'https://via.placeholder.com/150?text=Tickets' },
-    { id: 'bitcoin', name: 'Bitcoin', price: 55000, img: 'https://via.placeholder.com/150?text=Bitcoin' },
-    { id: 'intern', name: 'Social Media Intern', price: 60000, img: 'https://via.placeholder.com/150?text=Intern' },
-    { id: 'tesla', name: 'Tesla', price: 100000, img: 'https://via.placeholder.com/150?text=Tesla' },
-    { id: 'hamptons', name: 'Summer Rental in Hamptons', price: 125000, img: 'https://via.placeholder.com/150?text=Hamptons' },
-    { id: 'cryptopunk', name: 'Cryptopunk', price: 150000, img: 'https://via.placeholder.com/150?text=Punk' },
-    { id: 'engineer', name: 'Senior Engineer', price: 200000, img: 'https://via.placeholder.com/150?text=Dev' },
-    { id: 'ferrari', name: 'Ferrari', price: 255000, img: 'https://via.placeholder.com/150?text=Ferrari' },
-    { id: 'space', name: 'Trip to Space', price: 450000, img: 'https://via.placeholder.com/150?text=Space' },
-    { id: 'gold', name: 'Gold Bar', price: 700000, img: 'https://via.placeholder.com/150?text=Gold' },
-    { id: 'jet', name: 'Company Jet', price: 3000000, img: 'https://via.placeholder.com/150?text=Jet' },
-    { id: 'home', name: 'Atherton Home', price: 28000000, img: 'https://via.placeholder.com/150?text=Home' },
 ];
 
 // State
@@ -64,7 +34,7 @@ const getRunwayRemaining = () => {
             spent += item.price * qty;
         }
     }
-    return START_RUNWAY - spent;
+    return startRunway - spent;
 };
 
 // Update UI
@@ -73,7 +43,7 @@ const updateUI = () => {
     
     // Update Runway Bar
     runwayRemainingText.textContent = formatMoney(remaining);
-    const percentage = (remaining / START_RUNWAY) * 100;
+    const percentage = (remaining / startRunway) * 100;
     runwayProgress.style.width = `${Math.max(0, percentage)}%`;
     
     // Change color based on remaining
@@ -316,7 +286,7 @@ const init = () => {
             ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
             <div class="item-price">${formatMoney(item.price)}</div>
             <div class="item-controls">
-                <button class="btn-control sell" onclick="sellItem('${item.id}')" ${item.price > START_RUNWAY ? 'disabled' : ''}>-</button>
+                <button class="btn-control sell" onclick="sellItem('${item.id}')" ${item.price > startRunway ? 'disabled' : ''}>-</button>
                 <input type="number" class="item-quantity" id="qty-${item.id}" value="0" 
                     onchange="updateQuantity('${item.id}', this.value)" min="0">
                 <button class="btn-control buy" id="buy-${item.id}" onclick="buyItem('${item.id}')">+</button>
@@ -349,6 +319,49 @@ const init = () => {
     if (restartBtn) {
         restartBtn.addEventListener('click', restartGame);
     }
+
+    // Make runway remaining editable
+    runwayRemainingText.addEventListener('click', () => {
+        if (runwayRemainingText.querySelector('input')) return;
+
+        const currentText = runwayRemainingText.textContent;
+        // Strip non-numeric
+        const currentValue = parseInt(currentText.replace(/[^0-9]/g, '')) || 0;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = currentValue;
+        input.className = 'runway-edit-input';
+        
+        runwayRemainingText.textContent = '';
+        runwayRemainingText.appendChild(input);
+        input.focus();
+        input.select();
+
+        const save = () => {
+            // Remove commas and parse
+            const newValue = parseInt(input.value.replace(/,/g, ''));
+            if (!isNaN(newValue) && newValue >= 0) {
+                 // Calculate spent to adjust startRunway
+                 let spent = 0;
+                 for (const [id, qty] of Object.entries(cart)) {
+                     const item = items.find(i => i.id === id);
+                     if (item) spent += item.price * qty;
+                 }
+                 // User is setting the *remaining* balance.
+                 // startRunway = newRemaining + spent
+                 startRunway = newValue + spent;
+            }
+            updateUI();
+        };
+
+        input.addEventListener('blur', save);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                input.blur();
+            }
+        });
+    });
 };
 
 document.addEventListener('DOMContentLoaded', init);
